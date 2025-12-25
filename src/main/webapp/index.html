@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="ISO-8859-1">
+<title>Insert title here</title>
+<script>
+     function readData(){
+	   // alert("in read data");
+	   var xhr=new XMLHttpRequest();
+	   var fnames=document.getElementsByName("fname");
+	   for(var nm of fnames){
+		   if(nm.checked){
+		   var fname=nm.value+".json";
+		   break;
+	   }
+	   }
+	   xhr.open("GET","getDataFromfile/"+fname,true);
+	   xhr.onreadystatechange=function(){
+			  if((xhr.readyState==4) && (xhr.status==200)){
+				  alert(xhr.responseText);
+				  
+			  }
+		 }
+	   xhr.send();
+     }
+ </script>
+</head>
+<body>
+ <h1>Hello World!!</h1>
+ <input type="radio" name="fname" value="first" id="first" for="first">first.json
+  <input type="radio" name="fname" value="second" id="second" for="second">second.json
+  <button type="button" name="btn" value="read" onclick="readData()">Read json</button>
+  <div is="mydiv">
+  </div>
+</body>
+</html>
